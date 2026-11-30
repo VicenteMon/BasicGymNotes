@@ -39,6 +39,10 @@ class EntryViewModel(
         _uiState.value = _uiState.value.copy(dataInput = data)
     }
 
+    fun setRepetitions(repetitions: String) {
+        _uiState.value = _uiState.value.copy(repetitionsInput = repetitions)
+    }
+
     fun getMaxWeight(){
         _uiState.value = _uiState.value.copy(maxWeight = _uiState.value.machineWhitEntries?.entries!!.sortedByDescending {
             it.weight
@@ -47,12 +51,28 @@ class EntryViewModel(
 
     fun createEntry(machineId: Int) {
         var input = 0.0f
-        try {
-            input = _uiState.value.dataInput.replace(",", ".").toFloat()
+        var repetitionsInput = 0
 
+        try {
+
+            input = _uiState.value.dataInput.replace(",", ".").toFloat()
         }catch (ex: NumberFormatException){
             _uiState.value = _uiState.value.copy(isInputInvalid = true, dataInput = "")
             Log.d("EntryViewModel", "No se ha podido guardar ${_uiState.value.dataInput}")
+            return
+        }catch (e: NullPointerException){
+            _uiState.value = _uiState.value.copy(isInputInvalid = true, dataInput = "")
+            return
+        }
+
+        try {
+            repetitionsInput = _uiState.value.repetitionsInput.split(",", ".")[0].toInt()
+        }catch (ex: NumberFormatException){
+            _uiState.value = _uiState.value.copy(isRepetitionsInput = true, repetitionsInput = "")
+            Log.d("EntryViewModel", "No se ha podido guardar ${_uiState.value.repetitionsInput}")
+            return
+        }catch (e: NullPointerException){
+            _uiState.value = _uiState.value.copy(isRepetitionsInput = true, repetitionsInput = "")
             return
         }
 
@@ -60,7 +80,7 @@ class EntryViewModel(
             val entry = Entry(
                 machineId = machineId,
                 weight = input,
-                repetitions = null,
+                repetitions = repetitionsInput,
                 date = Calendar.getInstance().time,
             )
 

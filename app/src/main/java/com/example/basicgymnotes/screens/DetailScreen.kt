@@ -65,21 +65,36 @@ fun DetailScreen(
     }
 
     Column (
-        modifier = Modifier.padding(innerPadding)
+        modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp),
     ) {
         IconButton(onClick = navigateToMainScreen) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
         Spacer(modifier = Modifier.height(5.dp))
-        Row {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceEvenly,
+            verticalAlignment = Alignment.Bottom
+        ) {
             TextField(
-                modifier = Modifier.weight(0.8f),
+                modifier = Modifier.weight(0.25f),
                 value = uiState.dataInput,
                 onValueChange = {viewModel.setDataInput(it)},
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
-                isError = uiState.isInputInvalid
+                isError = uiState.isInputInvalid,
+                label = {Text("Kg")},
+            )
+            Text(text = "X", fontSize = 40.sp)
+            TextField(
+                modifier = Modifier.weight(0.25f),
+                value = uiState.repetitionsInput,
+                onValueChange = {viewModel.setRepetitions(it)},
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                isError = uiState.isRepetitionsInput,
+                label = { Text(text = "Reps") }
             )
             IconButton (
-                modifier = Modifier.weight(0.2f),
+                modifier = Modifier.weight(0.15f),
                 onClick = {viewModel.createEntry(machineId) }) {
                 Icon(Icons.Default.Add, null)
             }
@@ -116,6 +131,8 @@ fun DetailScreen(
                             ) {
                                 Text(text = "${entry.weight}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
                                 Text(text = "Kg ")
+                                Text(text = "X")
+                                Text(text = "${entry.repetitions}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
                                 Text(text = "${format.format(entry.date)}")
                             }
 
