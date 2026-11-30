@@ -13,8 +13,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
@@ -59,15 +62,34 @@ fun MachineMainScreen(
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
-        if(uiState.machineList.isNotEmpty()) {
-            LazyColumn {
-                items(uiState.machineList){ machine ->
-                    MachineListComponent(machine = machine, navigateToDetailScreen = navigateToDetailScreen)
-                    Box(modifier = Modifier.fillMaxSize().background(Color.LightGray).height(1.dp))
-                }
+        if(uiState.isLoading) {
+            Column (
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center,
+            ){
+                CircularProgressIndicator()
             }
         }else{
-            CircularProgressIndicator()
+            if(uiState.machineList.isNotEmpty()) {
+                LazyColumn {
+                    items(uiState.machineList){ machine ->
+                        MachineListComponent(machine = machine, navigateToDetailScreen = navigateToDetailScreen)
+                        Box(modifier = Modifier.fillMaxSize().background(Color.LightGray).height(1.dp))
+                    }
+                }
+            }else{
+                Spacer(modifier = Modifier.height(50.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ){
+                    Icon(Icons.Default.Warning, null)
+                    Text(text = "No se ha encontrado nada", fontSize = 30.sp)
+                }
+            }
+
         }
 
     }
