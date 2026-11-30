@@ -1,6 +1,7 @@
 package com.example.basicgymnotes.screens
 
 import android.annotation.SuppressLint
+import android.widget.Space
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +22,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -81,36 +84,57 @@ fun DetailScreen(
                 Icon(Icons.Default.Add, null)
             }
         }
-        Spacer(modifier = Modifier.height(20.dp))
+        Spacer(modifier = Modifier.height(30.dp))
         if(uiState.machineWhitEntries != null){
-            Text(uiState.maxWeight?.toString() ?: "", fontSize = 60.sp, fontWeight = FontWeight.Bold)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(uiState.maxWeight?.toString() ?: "", fontSize = 60.sp, fontWeight = FontWeight.Bold)
+
+            }
+            Spacer(modifier = Modifier.height(15.dp))
             Text(
                 fontWeight = FontWeight.Bold,
                 fontSize = 30.sp,
                 text = uiState.machineWhitEntries?.machine!!.name
             )
-            LazyColumn {
-                items(uiState.machineWhitEntries?.entries!!.sortedByDescending {
-                    it.date
-                }){ entry ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.LightGray else Color.Transparent),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceAround
-                    ) {
+            Spacer(modifier = Modifier.height(20.dp))
+            if(uiState.machineWhitEntries?.entries!!.isNotEmpty()){
+                LazyColumn {
+                    items(uiState.machineWhitEntries?.entries!!.sortedByDescending {
+                        it.date
+                    }){ entry ->
                         Row(
-                            verticalAlignment = Alignment.Bottom,
+                            modifier = Modifier.fillMaxWidth().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.LightGray else Color.Transparent),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.SpaceAround
                         ) {
-                            Text(text = "${entry.weight}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
-                            Text(text = "Kg ")
-                            Text(text = "${format.format(entry.date)}")
-                        }
+                            Row(
+                                verticalAlignment = Alignment.Bottom,
+                            ) {
+                                Text(text = "${entry.weight}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                                Text(text = "Kg ")
+                                Text(text = "${format.format(entry.date)}")
+                            }
 
-                        IconButton(onClick = {viewModel.deleteEntry(entry)}) {
-                            Icon(Icons.Default.Delete, null)
+                            IconButton(onClick = {viewModel.deleteEntry(entry)}) {
+                                Icon(Icons.Default.Delete, null)
+                            }
                         }
+                        Box(modifier = Modifier.fillMaxSize().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.Gray else Color.LightGray).height(1.dp))
                     }
-                    Box(modifier = Modifier.fillMaxSize().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.Gray else Color.LightGray).height(1.dp))
+                }
+            }else{
+                Spacer(modifier = Modifier.height(50.dp))
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ){
+                    Icon(Icons.Default.Warning, null)
+                    Text(text = "No hay registros todavía!", fontSize = 30.sp)
                 }
             }
 
