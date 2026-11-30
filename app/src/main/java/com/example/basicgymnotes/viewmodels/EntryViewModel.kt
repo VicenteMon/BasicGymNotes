@@ -25,8 +25,14 @@ class EntryViewModel(
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(machineWhitEntries = repository.getEntriesByMachineId(machineId))
             Log.d("EntryViewModel", _uiState.value.machineWhitEntries.toString())
-            getMaxWeight()
+
+            if(uiState.value.machineWhitEntries?.entries!!.isNotEmpty()){
+                getMaxWeight()
+            }else{
+                _uiState.value = _uiState.value.copy(maxWeight = 0.0f)
+            }
         }
+
     }
 
     fun setDataInput (data: String) {

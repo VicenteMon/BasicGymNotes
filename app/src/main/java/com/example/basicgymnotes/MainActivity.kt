@@ -30,7 +30,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             BasicGymNotesTheme {
                 Scaffold(
-                    modifier = Modifier.fillMaxSize().background(Color.White),
+                    modifier = Modifier.fillMaxSize(),
                 ) { innerPadding ->
                     NavProvider(applicationContext, db, innerPadding)
                 }

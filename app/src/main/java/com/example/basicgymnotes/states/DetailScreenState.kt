@@ -6,5 +6,5 @@ data class DetailScreenState (
     val machineWhitEntries: MachineWhitEntry? = null,
     val isInputInvalid: Boolean = false,
     val dataInput: String = "",
-    val maxWeight: Float? = null
+    val maxWeight: Float? = 00.00f
 )
