@@ -131,8 +131,10 @@ fun DetailScreen(
                             ) {
                                 Text(text = "${entry.weight}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
                                 Text(text = "Kg ")
-                                Text(text = "X")
-                                Text(text = "${entry.repetitions}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                                if(entry.repetitions != null){
+                                    Text(text = "X")
+                                    Text(text = "${entry.repetitions}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
+                                }
                                 Text(text = "${format.format(entry.date)}")
                             }
 
