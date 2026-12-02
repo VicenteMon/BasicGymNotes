@@ -18,8 +18,8 @@ android {
         applicationId = "com.example.basicgymnotes"
         minSdk = 30
         targetSdk = 36
-        versionCode = 2
-        versionName = "v0.0.02-beta"
+        versionCode = 3
+        versionName = "v0.0.03-beta"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

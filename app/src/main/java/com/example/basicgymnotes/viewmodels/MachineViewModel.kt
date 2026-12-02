@@ -28,7 +28,7 @@ class MachineViewModel(
 
     fun loadMachines(){
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true)
+            _uiState.value = _uiState.value.copy(isLoading = true, searchText = "")
             mainList = repository.getAllMachines()
             _uiState.value = _uiState.value.copy(machineList = mainList)
             Log.d("MachinesViewModel", _uiState.value.machineList.toString())

@@ -21,10 +21,11 @@ private val DarkColorScheme = darkColorScheme(
 private val LightColorScheme = lightColorScheme(
     primary = Orange,
     secondary = DarkGrey,
-    tertiary = LightGrey,
+    tertiary = LightOrange,
     background = Color(0xFF16151a),
-    surface = Color(0xFFFFE2D5),
+    surface = Color(0xFFFFE9E2),
     onBackground = Color.White,
+    onPrimary = Color.White,
 
     /* Other default colors to override
 

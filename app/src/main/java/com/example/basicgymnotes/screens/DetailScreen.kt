@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -24,17 +26,24 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonColors
+import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.modifier.modifierLocalConsumer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -67,15 +76,27 @@ fun DetailScreen(
     Column (
         modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp),
     ) {
-        IconButton(onClick = navigateToMainScreen) { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) }
+        IconButton(
+            onClick = navigateToMainScreen,
+            colors = IconButtonDefaults.filledIconButtonColors(
+                MaterialTheme.colorScheme.primary,
+                contentColorFor(MaterialTheme.colorScheme.onPrimary),
+            ),
+            enabled = true,
+        ) {
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, null)
+        }
         Spacer(modifier = Modifier.height(5.dp))
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.Bottom
+            verticalAlignment = Alignment.CenterVertically
         ) {
             TextField(
-                modifier = Modifier.weight(0.25f),
+                modifier = Modifier.weight(0.25f).clip(
+                    RoundedCornerShape(
+                        15.dp
+                    )),
                 value = uiState.dataInput,
                 onValueChange = {viewModel.setDataInput(it)},
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -85,7 +106,10 @@ fun DetailScreen(
             )
             Text(text = "X", fontSize = 40.sp)
             TextField(
-                modifier = Modifier.weight(0.25f),
+                modifier = Modifier.weight(0.25f).clip(
+                    RoundedCornerShape(
+                        15.dp
+                    )),
                 value = uiState.repetitionsInput,
                 onValueChange = {viewModel.setRepetitions(it)},
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
@@ -94,8 +118,16 @@ fun DetailScreen(
                 label = { Text(text = "Reps") }
             )
             IconButton (
-                modifier = Modifier.weight(0.15f),
-                onClick = {viewModel.createEntry(machineId) }) {
+                modifier = Modifier.weight(0.15f)
+                    .padding(start = 16.dp)
+                    .height(60.dp)
+                    .clip(RoundedCornerShape(15.dp)),
+                onClick = {viewModel.createEntry(machineId) },
+                colors = IconButtonDefaults.filledIconButtonColors(
+                    MaterialTheme.colorScheme.primary,
+                    contentColorFor(MaterialTheme.colorScheme.onPrimary),
+                )
+            ) {
                 Icon(Icons.Default.Add, null)
             }
         }
@@ -117,17 +149,22 @@ fun DetailScreen(
             )
             Spacer(modifier = Modifier.height(20.dp))
             if(uiState.machineWhitEntries?.entries!!.isNotEmpty()){
-                LazyColumn {
-                    items(uiState.machineWhitEntries?.entries!!.sortedByDescending {
+                LazyColumn(
+                    Modifier.clip(RoundedCornerShape(15.dp))
+                ) {
+                    itemsIndexed(uiState.machineWhitEntries?.entries!!.sortedByDescending {
                         it.date
-                    }){ entry ->
+                    }){ index, entry ->
                         Row(
-                            modifier = Modifier.fillMaxWidth().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.LightGray else Color.Transparent),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .background(if(entry.date.toLocalDate() == LocalDate.now()) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.secondary),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.SpaceAround
                         ) {
                             Row(
                                 verticalAlignment = Alignment.Bottom,
+                                modifier = Modifier.weight(0.6f).padding(start = 20.dp)
                             ) {
                                 Text(text = "${entry.weight}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
                                 Text(text = "Kg ")
@@ -135,13 +172,21 @@ fun DetailScreen(
                                     Text(text = "X")
                                     Text(text = "${entry.repetitions}", fontSize = 30.sp, fontWeight = FontWeight.Bold)
                                 }
-                                Text(text = "${format.format(entry.date)}")
+                                Box(modifier = Modifier.fillMaxSize().padding(end = 10.dp),
+                                    contentAlignment = Alignment.BottomEnd){
+                                    Text(text = "${format.format(entry.date)}")
+                                }
                             }
-                            IconButton(onClick = {viewModel.deleteEntry(entry)}) {
+                            IconButton(
+                                modifier = Modifier.background(Color(0xFFFF1818)).fillMaxWidth().weight(0.2f),
+                                onClick = {viewModel.deleteEntry(entry)},
+                            ) {
                                 Icon(Icons.Default.Delete, null)
                             }
                         }
-                        Box(modifier = Modifier.fillMaxSize().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.Gray else Color.LightGray).height(1.dp))
+                        if(index < uiState.machineWhitEntries?.entries!!.size - 1){
+                            Box(modifier = Modifier.fillMaxSize().background(if(entry.date.toLocalDate() == LocalDate.now()) Color.Gray else Color.LightGray).height(1.dp))
+                        }
                     }
                 }
             }else{

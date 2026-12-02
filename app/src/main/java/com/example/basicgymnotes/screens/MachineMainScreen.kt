@@ -13,14 +13,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.TextSelectionColors
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldColors
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -46,16 +53,18 @@ fun MachineMainScreen(
         modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp),
     ) {
         Column() {
-            TextField(
+            OutlinedTextField(
                 value = uiState.searchText,
                 onValueChange = { viewModel.filterMachine(it) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth().clip(
-                    RoundedCornerShape(
-                        15.dp
-                    )
-                ),
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(15.dp),
                 placeholder = { Text(text = "Buscar...") },
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = Color.White,
+                    focusedContainerColor = MaterialTheme.colorScheme.surface,
+                )
             )
             Spacer(modifier = Modifier.height(10.dp))
             Row(
@@ -66,7 +75,7 @@ fun MachineMainScreen(
                 Text(fontWeight = FontWeight.Bold, fontSize = 25.sp, text = "Página principal:" + uiState.machineList.size)
                 Button(
                     onClick = {viewModel.loadMachines()},
-                    content = {Text(text = "Load Machines")},
+                    content = {Text(text = "Recargar")},
                     shape = RoundedCornerShape(15.dp)
                 )
             }
@@ -85,9 +94,11 @@ fun MachineMainScreen(
                 LazyColumn(Modifier.clip(
                         RoundedCornerShape(15.dp)
                         )) {
-                    items(uiState.machineList){ machine ->
+                    itemsIndexed(uiState.machineList){ index, machine ->
                         MachineListComponent(machine = machine, navigateToDetailScreen = navigateToDetailScreen)
-                        Box(modifier = Modifier.fillMaxSize().background(Color.LightGray).height(1.dp))
+                        if(index < uiState.machineList.size - 1){
+                            Box(modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp).background(Color.Gray).height(1.dp)) {}
+                        }
                     }
                 }
             }else{
