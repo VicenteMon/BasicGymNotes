@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,6 +24,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -43,7 +45,7 @@ fun MachineListComponent(
 
     Row(
         Modifier.fillMaxWidth()
-            .background(if(!isPressed) Color.White else Color.LightGray).padding(vertical = 15.dp, horizontal = 15.dp),
+            .background(if(!isPressed) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.tertiary).padding(vertical = 15.dp, horizontal = 15.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -55,7 +57,8 @@ fun MachineListComponent(
             Image(
                 painter = painterResource(if(machine.isMachine) R.drawable.machine else R.drawable.free_weight),
                 contentDescription = null,
-                Modifier.size(60.dp).padding(end = 5.dp)
+                Modifier.size(60.dp).padding(end = 5.dp),
+                colorFilter = ColorFilter.tint(Color.White)
             )
             Text(
                 fontWeight = FontWeight.Bold,

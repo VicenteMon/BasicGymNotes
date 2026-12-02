@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
@@ -25,6 +26,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -41,14 +43,18 @@ fun MachineMainScreen(
 ) {
     val uiState by viewModel.uiState.collectAsState()
     Column (
-        modifier = Modifier.padding(innerPadding),
+        modifier = Modifier.padding(innerPadding).padding(horizontal = 16.dp),
     ) {
-        Column(Modifier.padding(horizontal = 16.dp)) {
+        Column() {
             TextField(
                 value = uiState.searchText,
                 onValueChange = { viewModel.filterMachine(it) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().clip(
+                    RoundedCornerShape(
+                        15.dp
+                    )
+                ),
                 placeholder = { Text(text = "Buscar...") },
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -58,7 +64,11 @@ fun MachineMainScreen(
                 verticalAlignment = Alignment.CenterVertically
             ){
                 Text(fontWeight = FontWeight.Bold, fontSize = 25.sp, text = "Página principal:" + uiState.machineList.size)
-                Button(onClick = {viewModel.loadMachines()}, content = {Text(text = "Load Machines")})
+                Button(
+                    onClick = {viewModel.loadMachines()},
+                    content = {Text(text = "Load Machines")},
+                    shape = RoundedCornerShape(15.dp)
+                )
             }
         }
         Spacer(modifier = Modifier.height(10.dp))
@@ -72,7 +82,9 @@ fun MachineMainScreen(
             }
         }else{
             if(uiState.machineList.isNotEmpty()) {
-                LazyColumn {
+                LazyColumn(Modifier.clip(
+                        RoundedCornerShape(15.dp)
+                        )) {
                     items(uiState.machineList){ machine ->
                         MachineListComponent(machine = machine, navigateToDetailScreen = navigateToDetailScreen)
                         Box(modifier = Modifier.fillMaxSize().background(Color.LightGray).height(1.dp))

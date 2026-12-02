@@ -137,7 +137,6 @@ fun DetailScreen(
                                 }
                                 Text(text = "${format.format(entry.date)}")
                             }
-
                             IconButton(onClick = {viewModel.deleteEntry(entry)}) {
                                 Icon(Icons.Default.Delete, null)
                             }
